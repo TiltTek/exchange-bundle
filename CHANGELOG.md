@@ -1,8 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/exchange-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.2-alpha - 2026-11-29
+
+### Security
+
+- `OneConnectionPass` refuses to compile a container whose ledger of points is kept on another connection than the
+  exchanges, or in memory while they are kept in the database, and an inventory tagged `tilttek_exchange.connection`
+  with another connection or none: the steps of an exchange commit together only on one connection.
+- `DbalOfferStore::lockProposer()` and the table `tilttek_exchange_proposer_lock`, one row per member who made an offer,
+  named by a SHA-256 hash of their reference: an offer runs in a `DbalTransaction` that updates its proposer's row
+  before it counts their offers against the allowance, so that two offers of one member at the same moment can no
+  longer both pass it. The row is deleted when the member is erased; a migration creates the table
+  (`doctrine:migrations:diff`).
+- `Redemptions` and `Transfers` receive the `Transaction`: a transfer and its line of the journal, a reservation settled
+  and its refund, commit together or roll back together.
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.3, the version published on 2026-11-24, and no earlier
+  one, so that the package installs on its own beside the published version of that bundle.
 
 ## 0.1.1-alpha - 2026-11-24
 
