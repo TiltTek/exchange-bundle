@@ -6,6 +6,18 @@ All notable changes to `tilttek/exchange-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.4, the minor version of its main branch and no earlier
+  one, so that the package installs on its own beside that bundle.
+
+### Security
+
+- Requires `tilttek/exchange` 0.2.2-alpha, which writes the points and the line of the journal in one transaction and
+  counts the allowance again once the points move; earlier versions are no longer accepted.
+
 ## 0.1.2-alpha - 2026-11-29
 
 ### Security
