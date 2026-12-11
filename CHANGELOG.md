@@ -6,6 +6,23 @@ All notable changes to `tilttek/exchange-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-11
+
+### Changed
+
+- `LedgerPointsHold` replaces `SpendingPointsHold` under the `PointsHold` alias: the points of a reservation are a hold
+  of the ledger, captured on confirmation and released otherwise, and `held()` counts them.
+- The configuration checks that a duration lasts from a fixed instant rather than the system clock, which phil/dev-tools
+  0.5 forbids outside a PSR-20 clock.
+- Requires `tilttek/points` 0.3.0-alpha, released beside this version, for its holds; earlier versions are no longer
+  accepted.
+- Requires `tilttek/exchange` 0.3.0-alpha, released beside this version, for its holds; earlier versions are no longer
+  accepted.
+- The development requirements take `tilttek/points-bundle` 0.3, the minor version of its main branch and no earlier
+  one, for `DbalLedger::held()`.
+- The alias of the `main` branch is `0.2.x-dev`, the minor version these changes open, so that the packages that require
+  0.2 install beside the main branch.
+
 ## 0.1.3-alpha - 2026-12-01
 
 ### Changed
@@ -70,8 +87,8 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 - `PointsHold`: the contract of the points of a reserved reward — held, confirmed at delivery, released at a
   cancellation, a refusal or the expiry — with the held points and the available balance; `SpendingPointsHold`, its
   implementation on `Points`, spends at once and refunds under the reservation's spending key, as `Redemptions` does.
-- `ExchangeServices`: `Redemptions`, the `PointsHold` alias, `Transfers` and `Trades` with their guards, the stores and their aliases, the
-  erasure, and the commands and forms when their components are installed.
+- `ExchangeServices`: `Redemptions`, the `PointsHold` alias, `Transfers` and `Trades` with their guards, the stores and
+  their aliases, the erasure, and the commands and forms when their components are installed.
 - `DispatchingAnnouncer`: the exchanges' events dispatched to the application's event dispatcher.
 - The commands `tilttek:exchange:expire` and `tilttek:exchange:transfers`.
 - `RedeemRewardType`, `TransferPointsType` and `OfferType`: the forms that reserve a reward, give points and make an

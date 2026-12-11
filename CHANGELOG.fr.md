@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6b3f53404bf46f00b46f4f138a91942fb9fedf8bfc241b4f71b5a06a0b6f8d30 -->
+<!-- phil-dev source-sha256=07f08bb99a5c066536b242ea4d123ff20c59ad801564014182e86b26654959be -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,24 @@ Tous les changements notables de `tilttek/exchange-bundle` sont consignés dans 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-11
 
-La prochaine version est la 0.1.3-alpha.
+### Modifié
+
+- `LedgerPointsHold` remplace `SpendingPointsHold` sous l'alias `PointsHold` : les points d'une réservation sont une
+  retenue du grand livre, capturée à la confirmation et libérée sinon, et `held()` les compte.
+- La configuration vérifie qu'une durée dure à partir d'un instant fixe plutôt que de l'horloge du système, que
+  phil/dev-tools 0.5 interdit hors d'une horloge PSR-20.
+- Exige `tilttek/points` 0.3.0-alpha, publiée en même temps que cette version, pour ses retenues ; les versions
+  antérieures ne sont plus acceptées.
+- Exige `tilttek/exchange` 0.3.0-alpha, publiée en même temps que cette version, pour ses retenues ; les versions
+  antérieures ne sont plus acceptées.
+- Les dépendances de développement exigent `tilttek/points-bundle` 0.3, la version mineure de sa branche principale et
+  aucune plus ancienne, pour `DbalLedger::held()`.
+- L'alias de la branche `main` est `0.2.x-dev`, la version mineure qu'ouvrent ces changements, pour que les paquets qui
+  exigent la 0.2 s'installent à côté de la branche principale.
+
+## 0.1.3-alpha - 2026-12-01
 
 ### Modifié
 

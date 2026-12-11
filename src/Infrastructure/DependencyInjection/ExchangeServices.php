@@ -47,7 +47,7 @@ use Tilttek\ExchangeBundle\Infrastructure\Event\DispatchingAnnouncer;
 use Tilttek\ExchangeBundle\Infrastructure\Form\OfferType;
 use Tilttek\ExchangeBundle\Infrastructure\Form\RedeemRewardType;
 use Tilttek\ExchangeBundle\Infrastructure\Form\TransferPointsType;
-use Tilttek\ExchangeBundle\Infrastructure\Points\SpendingPointsHold;
+use Tilttek\ExchangeBundle\Infrastructure\Points\LedgerPointsHold;
 use Tilttek\Points\Currencies;
 use Tilttek\Points\Points;
 use Tilttek\Points\Rule\Period;
@@ -133,8 +133,8 @@ final class ExchangeServices
             ])
             ->setPublic(true);
 
-        $container->register(SpendingPointsHold::class, SpendingPointsHold::class)->setArguments([new Reference(Points::class)]);
-        $container->setAlias(PointsHold::class, SpendingPointsHold::class)->setPublic(true);
+        $container->register(LedgerPointsHold::class, LedgerPointsHold::class)->setArguments([new Reference(Points::class)]);
+        $container->setAlias(PointsHold::class, LedgerPointsHold::class)->setPublic(true);
 
         $memberSince = null === $config['member_since'] ? new Definition(NoMemberSince::class) : new Reference($config['member_since']);
         $erasure = [new Reference(ReservationStore::class), new Reference('clock'), null, null];
@@ -256,9 +256,9 @@ final class ExchangeServices
             throw InvalidExchange::because(\sprintf('"%s" is not an ISO 8601 duration; "%s" needs one.', $duration, $path));
         }
 
-        $now = new DateTimeImmutable();
+        $origin = new DateTimeImmutable('@0');
 
-        if ($now->add($interval) <= $now) {
+        if ($origin->add($interval) <= $origin) {
             throw InvalidExchange::because(\sprintf('"%s" is no time; "%s" needs some.', $duration, $path));
         }
     }

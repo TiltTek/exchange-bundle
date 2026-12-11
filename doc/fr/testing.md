@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9b9edcd84c8e5fdfae88deaf8609b0cb16a59c1cb2a43c4dd0d64f02efd62746 -->
+<!-- phil-dev source-sha256=86a8fb730b0d3b88b2bc1be7ab3749394c15ae960f6be5746f2b246ae7a33cc9 -->
 # Tests
 
 ## Les tests du bundle
@@ -12,7 +12,7 @@ Les tests unitaires exécutent les magasins DBAL sur SQLite en mémoire par les 
 `tilttek/exchange`. Ils vérifient aussi les verrous (la ligne de verrou d'un proposant, refusée hors d'une transaction,
 et tenue par une connexion pendant qu'une autre attend, sur un fichier SQLite), les réservations d'objets et
 l'annulation d'un échange avec le registre sur la même connexion, des moments d'un autre fuseau gardés en UTC,
-`SpendingPointsHold` par le cas de contrat que passe toute implémentation de `PointsHold` et face à `Redemptions`, la
+`LedgerPointsHold` par le cas de contrat que passe toute implémentation de `PointsHold` et face à `Redemptions`, la
 configuration et les services, les formulaires, les commandes et le module de vie privée. Le test fonctionnel démarre
 une petite application avec les points, les transferts et les échanges, une récompense retenue qui expire sous un autre
 fuseau par défaut, et un membre exporté puis effacé. Dans le monodépôt, Infection maintient le bundle à 100 % des
