@@ -6,6 +6,17 @@ All notable changes to `tilttek/exchange-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-16
+
+### Security
+
+- `DbalReservationStore::add()` counts the units held by a locking read on MySQL and MariaDB, once the reward's lock is
+  taken: in `REPEATABLE READ`, the plain read saw the snapshot of the transaction's first read — or of an enclosing
+  transaction — and missed a reservation written meanwhile, so two reservations side by side could exceed the stock or
+  the limit per member (audit T-68).
+- Requires `tilttek/exchange` 0.4.1-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `tilttek/points` 0.4.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.3.0-alpha - 2026-12-15
 
 ### Changed
