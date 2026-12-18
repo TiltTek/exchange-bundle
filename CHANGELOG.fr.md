@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7a85bb026a76f85a202359d135d6ef8f4c5e581724352e1debe1f2a781d0f176 -->
+<!-- phil-dev source-sha256=6e7834faf1b980431e783f4eba93637276c2f70dd0378786923cc066899932a8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `tilttek/exchange-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.2-alpha - 2026-12-18
+
+### Sécurité
+
+- Refuse `symfony/form` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et `CVE-2026-149616`.
 
 ## 0.3.1-alpha - 2026-12-16
 
